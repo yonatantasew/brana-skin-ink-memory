@@ -4,18 +4,23 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BRANA — Live Three.js Studio</title><meta name="description" content="A scroll-driven cinematic 3D journey into a reconstructed Ethiopian Brana and the genuine archival marks of a sixteenth-century manuscript.">
 
-<link rel="stylesheet" href="cinematic.css?v=studio1">
-<link rel="preload" as="image" href="assets/first/parchment.webp">
+<link rel="stylesheet" href="cinematic.css?v=studio4">
+<link rel="preload" as="image" href="assets/boot/parchment.webp">
 <link rel="modulepreload" href="camera-rig.mjs">
-<link rel="stylesheet" href="studio.css">
+
+<link rel="preload" as="fetch" href="assets/brana-opening.glb.gz" crossorigin="anonymous" fetchpriority="high">
+<link rel="stylesheet" href="studio.css?v=4">
 <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
+<link rel="modulepreload" href="assets/three/three.module.min.js">
+<link rel="modulepreload" href="assets/three/examples/jsm/loaders/GLTFLoader.js">
+<link rel="modulepreload" href="assets/three/meshopt_decoder.mjs">
 </head>
 <body data-chapter="0" class="camera-loading">
 <div class="world" id="stage" aria-label="A continuous 3D camera journey across the Brana">
  <canvas id="artifact-canvas" aria-label="Live interactive 3D artifact"></canvas>
  <div class="vignette"></div>
  <div class="film-grain" aria-hidden="true"></div>
- <div id="archivePane" class="archive-pane" hidden><img id="archiveImage" draggable="false" alt="Authentic manuscript detail"><div class="archive-message" id="archiveMessage" hidden role="status"></div><a id="archiveSource" href="https://art.thewalters.org/object/W.850.97R/" target="_blank" rel="noopener" hidden>View museum source</a><div class="archive-label">ARCHIVAL PIXELS <span id="archiveScale"></span></div></div>
+ <div id="archivePane" class="archive-pane" hidden><img id="archiveImage" draggable="false" alt="Authentic manuscript detail"><div id="archiveTiles" class="archive-tiles" aria-hidden="true" hidden></div><div class="archive-message" id="archiveMessage" hidden role="status"></div><a id="archiveSource" href="https://art.thewalters.org/object/W.850.97R/" target="_blank" rel="noopener" hidden>View museum source</a><div class="archive-label">ARCHIVAL PIXELS <span id="archiveScale"></span></div></div>
  <div class="archive-picker" id="archivePicker" hidden><button data-patch="ornament" class="selected">Ornament</button><button data-patch="script-left">Left column</button><button data-patch="script-right">Right column</button><button data-patch="central">Center</button><button data-patch="edge">Right edge</button><button data-patch="lower">Lower text</button></div>
  <div class="orbit-controls" id="orbitControls" hidden>
   <div class="mode-header"><span class="small-label">EXPLORE THE OBJECT</span><button id="exitExplore" aria-label="Exit exploration">Close ✕</button></div>
@@ -38,37 +43,37 @@
  <button class="entry" data-jump="1">Scroll to approach <span class="wheel-icon" aria-hidden="true"></span></button>
  </article>
  <article class="panel panel-skin" data-panel="1" aria-hidden="true">
- <span class="kicker">THE MATERIAL</span><h2>Skin that<br>remembers.</h2>
+ <span class="kicker">THE MATERIAL</span><h2>Skin that<br> remembers.</h2>
  <p>Prepared animal skin takes the shape of its history. The camera skims the surface, revealing ridges, folds and wear.</p>
  </article>
  <article class="panel panel-lacing" data-panel="2" aria-hidden="true">
- <span class="kicker">THE TENSION</span><h2>Stretched<br>into shape.</h2>
+ <span class="kicker">THE TENSION</span><h2>Stretched<br> into shape.</h2>
  <p>Follow the leather strips through the parchment. Each modeled perforation holds the skin under tension.</p>
  </article>
  <article class="panel panel-joinery" data-panel="3" aria-hidden="true">
- <span class="kicker">THE CRAFT</span><h2>Bound<br>by hand.</h2><p>At the corner, a narrow leather strip crosses itself and wraps around weathered timber.</p>
+ <span class="kicker">THE CRAFT</span><h2>Bound<br> by hand.</h2><p>At the corner, a narrow leather strip crosses itself and wraps around weathered timber.</p>
  </article>
  <article class="panel panel-harag" data-panel="4" aria-hidden="true">
  <span class="kicker">THE ORNAMENT</span><h2>Harag.</h2><p>Interwoven colors and forms surround the sacred words. The source is a genuine sixteenth-century illuminated folio.</p>
  <div class="colors" aria-label="Colors visible in the manuscript"><i style="--color:#b84f39"></i><i style="--color:#d6b74b"></i><i style="--color:#314d58"></i><i style="--color:#777a4b"></i></div>
  </article>
  <article class="panel panel-script" data-panel="5" aria-hidden="true">
- <span class="kicker">THE WORD</span><h2>Written<br>through time.</h2><p>The opening of the Gospel of Luke, in genuine red and black Ge’ez ink. The archival image preserves the actual hand, not re-created letters.</p><button class="minimal-button inline" id="inspectScript">Inspect the handwriting <b aria-hidden="true">◎</b></button>
+ <span class="kicker">THE WORD</span><h2>Written<br> through time.</h2><p>The opening of the Gospel of Luke, in genuine red and black Ge’ez ink. The archival image preserves the actual hand, not re-created letters.</p><button class="minimal-button inline" id="inspectScript">Inspect the handwriting <b aria-hidden="true">◎</b></button>
  </article>
  <article class="panel panel-return" data-panel="6" aria-hidden="true">
- <span class="kicker">THE WHOLE OBJECT</span><h2>Centuries,<br>held in skin.</h2><p>Now look for what you missed.</p><button class="entry filled" id="exploreEnd">Explore freely <b aria-hidden="true">◎</b></button><button class="credits-button" id="creditsButton">Source &amp; reconstruction notes</button>
+ <span class="kicker">THE WHOLE OBJECT</span><h2>Centuries,<br> held in skin.</h2><p>Now look for what you missed.</p><button class="entry filled" id="exploreEnd">Explore freely <b aria-hidden="true">◎</b></button><button class="credits-button" id="creditsButton">Source &amp; reconstruction notes</button>
  </article>
 </div>
 <main id="journey" aria-label="Scroll the exhibition">
  <section id="reveal" data-index="0" aria-label="Reveal"></section><section id="skin" data-index="1" aria-label="Parchment surface"></section><section id="lacing" data-index="2" aria-label="Tension and leather lacing"></section><section id="joinery" data-index="3" aria-label="Timber joint"></section><section id="harag" data-index="4" aria-label="Harag ornament"></section><section id="script" data-index="5" aria-label="Ge’ez handwriting"></section><section id="return" data-index="6" aria-label="Entire artifact"></section>
 </main>
 <div id="annotation" class="annotation" aria-hidden="true"><span class="focus-point"></span><span class="focus-line"></span><span id="annotationText"></span></div>
-<div class="loader-note studio-loader" id="loadStatus"><div class="loading-art"><img src="assets/first/parchment.webp" alt="Genuine sixteenth-century illuminated manuscript folio"></div><div class="loading-copy"><span class="kicker">ETHIOPIA · A DIGITAL EXHIBITION</span><span class="loading-symbol" aria-hidden="true">ብራና</span><h2>Skin, ink &amp; memory</h2><strong id="loadTitle" role="status">Preparing the live 3D artifact</strong><progress id="modelMeter" aria-label="3D model download"></progress><span id="loadDetail">Loading the original materials and model…</span><button class="minimal-button" id="inspectWhileLoading">Inspect the archival artwork</button></div></div>
+<div class="loader-note studio-loader" id="loadStatus"><div class="loading-art"><img src="assets/boot/parchment.webp" alt="Genuine sixteenth-century illuminated manuscript folio"></div><div class="loading-copy"><span class="kicker">ETHIOPIA · A DIGITAL EXHIBITION</span><span class="loading-symbol" aria-hidden="true">ብራና</span><h2>Skin, ink &amp; memory</h2><strong id="loadTitle" role="status">Preparing the live 3D artifact</strong><progress id="modelMeter" aria-label="3D model download"></progress><span id="loadDetail">Loading the original materials and model…</span><button class="minimal-button" id="inspectWhileLoading">Inspect the archival artwork</button></div></div>
 <dialog id="credits"><button id="closeCredits" class="close-dialog" aria-label="Close notes">✕</button><div class="kicker">PROVENANCE</div><h2>About this Brana</h2>
 <p><strong>The artwork:</strong> <a href="https://art.thewalters.org/object/W.850.97R/" target="_blank" rel="noopener">Walters Art Museum, W.850 fol. 97r</a>, Ethiopian Gospels, first half of the 16th century (CC0). The genuine ornament and Ge’ez hand are sampled from the <a href="https://www.thedigitalwalters.org/Data/WaltersManuscripts/W850/data/W.850/master/W850_000196_778.tif" target="_blank" rel="noopener">778 ppi master scan</a>. Blank margins were extended from the same scanned parchment.</p>
 <p><strong>The reconstruction:</strong> The original folio belongs to a bound manuscript. The wooden mount, 48 perforations, continuous leather cross-lashings, creases and relief are an interpretive 3D design, not documentation of its original construction.</p>
 <p><strong>The materials:</strong> Wood and leather maps from <a href="https://polyhaven.com/a/rough_wood" target="_blank" rel="noopener">Rough Wood</a> and <a href="https://polyhaven.com/a/brown_leather" target="_blank" rel="noopener">Brown Leather</a>, Rob Tuytel / Poly Haven, CC0. Cut-end growth rings, radial cracks, and saw texture are from <a href="https://ambientcg.com/view?id=TreeEnd002" target="_blank" rel="noopener">ambientCG Tree End 002</a> and <a href="https://ambientcg.com/view?id=TreeEnd003" target="_blank" rel="noopener">Tree End 003</a> (CC0), cropped and toned to the timber. Additional context: <a href="https://journal.thewalters.org/volume/78/note/ethiopian-manuscripts/" target="_blank" rel="noopener">Walters manuscript material research</a>.</p>
 <p>The seven camera anchors and responsive lighting are interpolated live in Three.js. Blender supplies the detailed artifact geometry; no rendered frames are used. WebGL 2 is required for the 3D experience. Explore also offers genuine archival detail at native resolution.</p></dialog>
 <noscript><p class="noscript">Enable JavaScript to travel across the artifact.</p></noscript>
-<script type="module" src="cinematic.js?v=studio1"></script>
+<script type="module" src="cinematic.js?v=studio4"></script>
 </body></html>
