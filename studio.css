@@ -1,0 +1,44 @@
+/* The opening is part of the exhibition; this is an archival scan, never a rendered camera frame. */
+body.camera-loading:not(.explore) #loadStatus.studio-loader,
+body.camera-unavailable:not(.explore) #loadStatus.studio-loader{
+ display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:clamp(35px,8vw,125px);
+ align-items:center;position:fixed;inset:0;padding:clamp(82px,9vh,110px) 9vw 7vh;background:radial-gradient(ellipse at 28% 48%,#302319 0%,#0c0a07 55%,#090704 85%);z-index:22;text-align:left;pointer-events:auto;
+}
+body.camera-loading .narrative *,body.camera-unavailable .narrative *{visibility:hidden!important;opacity:0!important}
+.loading-art{display:grid;place-items:center;min-width:0;min-height:0;max-height:100%;perspective:1200px}
+.loading-art img{max-width:100%;max-height:70vh;object-fit:contain;transform:rotate(-2deg);box-shadow:0 28px 70px #000b,0 0 36px #c8a67422;border:1px solid #b29b7042;animation:reveal-art 1.4s ease both}
+@keyframes reveal-art{from{opacity:0;transform:rotate(-3deg) translateY(10px);filter:brightness(.55)}to{opacity:1;transform:rotate(-2deg);filter:brightness(1)}}
+.loading-copy{max-width:480px;display:grid;justify-items:start;gap:13px;min-width:0}
+.loading-copy .loading-symbol{font-size:clamp(48px,7vw,86px);line-height:1.05;color:var(--amber);margin:0}
+.loading-copy h2{font:400 clamp(30px,4vw,59px)/1.05 Georgia,serif;margin:0 0 21px;color:var(--ivory)}
+.loading-copy strong{font-size:15px;color:var(--ivory);font-weight:500;letter-spacing:.025em}
+.loading-copy #loadDetail{font-size:13px;color:#bbae96;line-height:1.45}
+.loading-copy progress{width:min(100%,320px);height:3px;background:#35291c;border:0;accent-color:#d3b279}
+.loading-copy progress::-webkit-progress-bar{background:#35291c;border-radius:3px}
+.loading-copy progress::-webkit-progress-value{background:#d3b279;border-radius:3px;transition:width .25s}
+.loading-copy .minimal-button{font-size:13px;margin-top:9px}
+.archive-message{position:absolute;z-index:2;bottom:18px;left:14px;right:14px;background:#0d0a07d9;border:1px solid #b99e6566;color:#e6d4ad;padding:12px;text-align:center;font-size:14px}
+#archiveSource{position:absolute;z-index:3;right:18px;bottom:72px;padding:8px 12px;background:#17120d;border:1px solid #b99e6566;color:#e6d4ad}
+.light-control{border-top:1px solid #c0a67830;margin-top:12px;padding-top:9px;display:grid;gap:7px;color:#ddcba5;font-size:12px}
+.light-control input{width:100%;accent-color:#d0ad6d;cursor:ew-resize}
+.light-control small{color:#bbae95;font-size:11px}
+[hidden]{display:none!important}
+@media(max-width:750px){
+ body.camera-loading:not(.explore) #loadStatus.studio-loader,body.camera-unavailable:not(.explore) #loadStatus.studio-loader{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:16px;padding:76px 22px max(20px,env(safe-area-inset-bottom));align-items:center;text-align:center}
+ .loading-art img{max-width:min(82vw,420px);max-height:100%;width:auto;height:auto}
+ .loading-copy{justify-items:center;max-width:none;gap:8px;align-self:end}
+ .loading-copy .loading-symbol{font-size:35px}
+ .loading-copy h2{font-size:28px;margin:0 0 4px}
+ .loading-copy .kicker{margin:0;font-size:10px}
+ .loading-copy .minimal-button{margin-top:2px}
+ .panel-hero{top:auto;bottom:7vh;max-width:100%;text-align:center;padding:0 16px;box-sizing:border-box}
+ .panel-hero h1{font-size:clamp(48px,13vw,74px)}
+ .panel-hero .entry{position:static;transform:none;margin-top:12px}
+ .panel-hero .subhead{font-size:21px}
+ .panel-hero p{font-size:14px}
+ .panel:not(.panel-hero) h2 br{display:contents}
+ .panel:not(.panel-hero){bottom:7vh}
+ .orbit-controls{max-height:43vh;overflow-y:auto}
+}
+@media(max-width:750px) and (max-height:610px){.loading-copy h2{font-size:23px}.loading-copy .loading-symbol{display:none}.loading-copy strong{font-size:13px}.loading-copy #loadDetail{font-size:11px}.panel-hero{bottom:4vh}.panel-hero p{font-size:12px}.panel-hero .entry{margin-top:5px}.panel-hero .subhead{font-size:17px}.panel-hero h1{font-size:51px}}
+@media(prefers-reduced-motion:reduce){.loading-art img{animation:none}}
