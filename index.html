@@ -9,13 +9,14 @@
 <link rel="modulepreload" href="camera-rig.mjs">
 
 <link rel="preload" as="fetch" href="assets/brana-opening.glb.gz" crossorigin="anonymous" fetchpriority="high">
-<link rel="stylesheet" href="studio.css?v=4">
+<link rel="stylesheet" href="studio.css?v=5">
 <script type="importmap">{"imports":{"three":"./assets/three/three.module.min.js","three/addons/":"./assets/three/examples/jsm/"}}</script>
 <link rel="modulepreload" href="assets/three/three.module.min.js">
 <link rel="modulepreload" href="assets/three/examples/jsm/loaders/GLTFLoader.js">
 <link rel="modulepreload" href="assets/three/meshopt_decoder.mjs">
 </head>
 <body data-chapter="0" class="camera-loading">
+<img id="bootParchment" src="assets/boot/parchment.webp" alt="" aria-hidden="true" hidden>
 <div class="world" id="stage" aria-label="A continuous 3D camera journey across the Brana">
  <canvas id="artifact-canvas" aria-label="Live interactive 3D artifact"></canvas>
  <div class="vignette"></div>
@@ -68,12 +69,12 @@
  <section id="reveal" data-index="0" aria-label="Reveal"></section><section id="skin" data-index="1" aria-label="Parchment surface"></section><section id="lacing" data-index="2" aria-label="Tension and leather lacing"></section><section id="joinery" data-index="3" aria-label="Timber joint"></section><section id="harag" data-index="4" aria-label="Harag ornament"></section><section id="script" data-index="5" aria-label="Ge’ez handwriting"></section><section id="return" data-index="6" aria-label="Entire artifact"></section>
 </main>
 <div id="annotation" class="annotation" aria-hidden="true"><span class="focus-point"></span><span class="focus-line"></span><span id="annotationText"></span></div>
-<div class="loader-note studio-loader" id="loadStatus"><div class="loading-art"><img src="assets/boot/parchment.webp" alt="Genuine sixteenth-century illuminated manuscript folio"></div><div class="loading-copy"><span class="kicker">ETHIOPIA · A DIGITAL EXHIBITION</span><span class="loading-symbol" aria-hidden="true">ብራና</span><h2>Skin, ink &amp; memory</h2><strong id="loadTitle" role="status">Preparing the live 3D artifact</strong><progress id="modelMeter" aria-label="3D model download"></progress><span id="loadDetail">Loading the original materials and model…</span><button class="minimal-button" id="inspectWhileLoading">Inspect the archival artwork</button></div></div>
+<div class="loader-note studio-loader" id="loadStatus"><div class="loading-copy"><span class="loading-symbol" aria-hidden="true">ብራና</span><span class="kicker">BRANA · SKIN, INK &amp; MEMORY</span><strong id="loadTitle" role="status">Preparing the live 3D artifact</strong><progress id="modelMeter" aria-label="3D model download"></progress><span id="loadDetail">Loading the original materials and model…</span><button class="minimal-button" id="inspectWhileLoading">Inspect the archival artwork</button></div></div>
 <dialog id="credits"><button id="closeCredits" class="close-dialog" aria-label="Close notes">✕</button><div class="kicker">PROVENANCE</div><h2>About this Brana</h2>
 <p><strong>The artwork:</strong> <a href="https://art.thewalters.org/object/W.850.97R/" target="_blank" rel="noopener">Walters Art Museum, W.850 fol. 97r</a>, Ethiopian Gospels, first half of the 16th century (CC0). The genuine ornament and Ge’ez hand are sampled from the <a href="https://www.thedigitalwalters.org/Data/WaltersManuscripts/W850/data/W.850/master/W850_000196_778.tif" target="_blank" rel="noopener">778 ppi master scan</a>. Blank margins were extended from the same scanned parchment.</p>
 <p><strong>The reconstruction:</strong> The original folio belongs to a bound manuscript. The wooden mount, 48 perforations, continuous leather cross-lashings, creases and relief are an interpretive 3D design, not documentation of its original construction.</p>
 <p><strong>The materials:</strong> Wood and leather maps from <a href="https://polyhaven.com/a/rough_wood" target="_blank" rel="noopener">Rough Wood</a> and <a href="https://polyhaven.com/a/brown_leather" target="_blank" rel="noopener">Brown Leather</a>, Rob Tuytel / Poly Haven, CC0. Cut-end growth rings, radial cracks, and saw texture are from <a href="https://ambientcg.com/view?id=TreeEnd002" target="_blank" rel="noopener">ambientCG Tree End 002</a> and <a href="https://ambientcg.com/view?id=TreeEnd003" target="_blank" rel="noopener">Tree End 003</a> (CC0), cropped and toned to the timber. Additional context: <a href="https://journal.thewalters.org/volume/78/note/ethiopian-manuscripts/" target="_blank" rel="noopener">Walters manuscript material research</a>.</p>
 <p>The seven camera anchors and responsive lighting are interpolated live in Three.js. Blender supplies the detailed artifact geometry; no rendered frames are used. WebGL 2 is required for the 3D experience. Explore also offers genuine archival detail at native resolution.</p></dialog>
 <noscript><p class="noscript">Enable JavaScript to travel across the artifact.</p></noscript>
-<script type="module" src="cinematic.js?v=studio4"></script>
+<script type="module" src="cinematic.js?v=studio5"></script>
 </body></html>

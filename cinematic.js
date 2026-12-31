@@ -156,10 +156,10 @@ async function loadCompressedModel(loader,decoder,optimised){
 }
 function first(name,color=false,repeat=null){
  const webp=name.replace(/\.[^.]+$/,'.webp'),load=()=>assetTexture('boot/'+webp,color,repeat).catch(()=>assetTexture('first/'+webp,color,repeat)).catch(()=>assetTexture('lod/'+webp,color,repeat));
- // Share the actual loading-screen folio with the first material, even when
+ // Share the hidden, eagerly preloaded folio with the first material, even when
  // the host uses no-store. Never fetch the same first parchment twice.
  if(name==='parchment.webp'){
-  const im=document.querySelector('.loading-art img');
+  const im=$('bootParchment');
   if(im&&im.src.includes('/boot/parchment.webp')){
    const ready=im.decode?im.decode():Promise.resolve();
    return ready.then(()=>{if(!im.naturalWidth)throw Error('Preview unavailable');const tex=new THREE.Texture(im);tex.flipY=false;tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());tex.needsUpdate=true;return tex}).catch(load);

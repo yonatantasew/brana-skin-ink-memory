@@ -15,4 +15,4 @@ Archival inspection displays a preview immediately, adds a medium preview on int
 
 ## First live frame
 
-A small opening-only live mesh derived from Blender geometry is progressively replaced by the *original* full model, without moving the camera. Opening material maps are smaller and the loading-image folio is reused on the mesh. The full model is prioritized ahead of optional upgrades. `tools/build-opening-model.mjs` and `tools/build-opening-textures.py` reproduce the opening assets. See `PERFORMANCE.md` for cold-cache test results.
+A small opening-only live mesh derived from Blender geometry is progressively replaced by the *original* full model, without moving the camera. Opening material maps are smaller and the hidden preloaded folio is reused on the mesh. The full model is prioritized ahead of optional upgrades. `tools/build-opening-model.mjs` and `tools/build-opening-textures.py` reproduce the opening assets. See `PERFORMANCE.md` for cold-cache test results.
